@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hafal Matematika Dasar - Premium Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="confetti"></canvas>
+    
+    <!-- Navbar / Header -->
+    <header class="app-header">
+        <div class="logo-area">
+            <div class="logo-icon">∞</div>
+            <div>
+                <h1>Hafal Matematika</h1>
+                <p class="subtitle">Latihan hingga otak mengingat otomatis.</p>
+            </div>
+        </div>
+        <div class="user-stats-top">
+            <div class="stat-pill">
+                <span class="icon">🔥</span>
+                <span id="streak-top">0</span>
+            </div>
+            <div class="stat-pill xp-pill">
+                <span class="icon">⚡</span>
+                <span id="xp-top">0 XP</span>
+            </div>
+            <div class="stat-pill level-pill">
+                <span class="icon">⭐</span>
+                <span id="level-top">Lvl 1</span>
+            </div>
+        </div>
+    </header>
+    <main id="app-container">
+        <!-- Dashboard View -->
+        <section id="view-dashboard" class="view active">
+            <div class="section-title">
+                <h2>Menu Latihan</h2>
+                <button id="btn-stats" class="btn btn-secondary">Statistik Saya</button>
+            </div>
+            <div class="menu-grid">
+                <!-- generated via JS -->
+            </div>
+        </section>
+        <!-- Setup View -->
+        <section id="view-setup" class="view hidden">
+            <button class="btn btn-back" onclick="app.navigate('dashboard')">← Kembali</button>
+            <h2 id="setup-title">Setup Latihan</h2>
+            
+            <div class="setup-card">
+                <div class="setup-group">
+                    <label>Mode Latihan</label>
+                    <div class="radio-group" id="group-mode">
+                        <button class="btn-radio active" data-val="learn">Belajar</button>
+                        <button class="btn-radio" data-val="exam">Ujian</button>
+                    </div>
+                </div>
+                <div class="setup-group">
+                    <label>Tingkat Kesulitan</label>
+                    <div class="radio-group" id="group-difficulty">
+                        <button class="btn-radio active" data-val="easy">Easy</button>
+                        <button class="btn-radio" data-val="medium">Medium</button>
+                        <button class="btn-radio" data-val="hard">Hard</button>
+                        <button class="btn-radio" data-val="extreme">Extreme</button>
+                    </div>
+                </div>
+                <div class="setup-group">
+                    <label>Waktu Per Soal</label>
+                    <div class="radio-group" id="group-timer">
+                        <button class="btn-radio active" data-val="0">Tanpa Timer</button>
+                        <button class="btn-radio" data-val="3">3 Detik</button>
+                        <button class="btn-radio" data-val="5">5 Detik</button>
+                        <button class="btn-radio" data-val="10">10 Detik</button>
+                        <button class="btn-radio" data-val="30">30 Detik</button>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block mt-4" id="btn-start-quiz">Mulai Latihan</button>
+            </div>
+        </section>
+        <!-- Quiz View -->
+        <section id="view-quiz" class="view hidden">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar" id="quiz-progress"></div>
+                </div>
+                <div class="quiz-stats-bar">
+                    <span id="quiz-question-counter">1/20</span>
+                    <span id="quiz-timer" class="hidden">Waktu: <span id="time-left">0</span>s</span>
+                    <span id="quiz-combo">Combo: 0</span>
+                </div>
+            </div>
+            <div class="quiz-card">
+                <div id="quiz-question" class="question-text">8 × 9 = ?</div>
+                
+                <div class="answer-area">
+                    <input type="number" id="quiz-input" placeholder="Jawaban" autocomplete="off" inputmode="numeric">
+                </div>
+                
+                <div id="quiz-feedback" class="feedback-text"></div>
+                
+                <button class="btn btn-primary btn-block mt-2" id="btn-submit-answer">Cek Jawaban (Enter)</button>
+            </div>
+            
+            <div class="quiz-footer mt-4">
+                <button class="btn btn-danger" onclick="app.endQuiz()">Akhiri Latihan</button>
+            </div>
+        </section>
+        <!-- Result View -->
+        <section id="view-result" class="view hidden">
+            <h2 class="text-center">Sesi Selesai!</h2>
+            <div class="result-card">
+                <div class="result-score" id="result-score">100%</div>
+                
+                <div class="result-details">
+                    <div class="detail-item">
+                        <span>Benar:</span>
+                        <span id="res-correct" class="text-success">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Salah:</span>
+                        <span id="res-wrong" class="text-danger">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>XP Didapat:</span>
+                        <span id="res-xp" class="text-primary">+0 XP</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block mt-4" onclick="app.navigate('dashboard')">Kembali ke Menu</button>
+            </div>
+        </section>
+        <!-- Stats View -->
+        <section id="view-stats" class="view hidden">
+            <button class="btn btn-back" onclick="app.navigate('dashboard')">← Kembali</button>
+            <h2>Statistik Saya</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Soal Dijawab</div>
+                    <div class="stat-value" id="stat-total-q">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Akurasi</div>
+                    <div class="stat-value" id="stat-accuracy">0%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Level Saat Ini</div>
+                    <div class="stat-value text-primary" id="stat-level">Pemula (1)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total XP</div>
+                    <div class="stat-value text-warning" id="stat-xp">0</div>
+                </div>
+            </div>
+            
+            <h3 class="mt-4">Perkembangan Kategori</h3>
+            <div id="category-stats" class="cat-stats-list">
+                <!-- injected via JS -->
+            </div>
+        </section>
+    </main>
+    <div class="audio-controls">
+        <button id="btn-mute" class="btn-icon">🔊</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
