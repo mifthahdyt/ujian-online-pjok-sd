@@ -1,183 +1,409 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hafal Matematika Dasar - Premium Learning</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ujian Online SD — Bahasa Indonesia Kelas IV</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <canvas id="confetti"></canvas>
-    
-    <!-- Navbar / Header -->
-    <header class="app-header">
-        <div class="logo-area">
-            <div class="logo-icon">∞</div>
-            <div>
-                <h1>Hafal Matematika</h1>
-                <p class="subtitle">Latihan hingga otak mengingat otomatis.</p>
-            </div>
+  <!-- Dekorasi Latar Belakang Edukatif -->
+  <div class="bg-decorations" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- =========================================================
+       HALAMAN 1: LANDING PAGE (PEMBUKA UJIAN)
+       ========================================================= -->
+  <main id="landing-screen" class="screen active">
+    <div class="container landing-container">
+      <div class="landing-card">
+        <div class="landing-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+          </svg>
+          <span>ASESMEN SUMATIF AKHIR SEMESTER (SAS)</span>
         </div>
-        <div class="user-stats-top">
-            <div class="stat-pill">
-                <span class="icon">🔥</span>
-                <span id="streak-top">0</span>
+
+        <div class="landing-grid">
+          <!-- Kolom Kiri: Ilustrasi & Info Ujian -->
+          <div class="landing-info">
+            <div class="hero-illustration" aria-hidden="true">
+              <svg viewBox="0 0 280 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Meja & Buku -->
+                <rect x="20" y="148" width="240" height="12" rx="6" fill="#CBD5E1"/>
+                <!-- Tumpukan Buku -->
+                <rect x="45" y="124" width="85" height="24" rx="5" fill="#2563EB"/>
+                <rect x="52" y="129" width="71" height="14" rx="2" fill="#EFF6FF"/>
+                <rect x="55" y="102" width="75" height="22" rx="5" fill="#FACC15"/>
+                <rect x="61" y="107" width="63" height="12" rx="2" fill="#FEFCE8"/>
+                <!-- Piala Prestasi -->
+                <path d="M175 75H215V98C215 111.807 203.807 123 190 123H200C186.193 123 175 111.807 175 98V75Z" fill="#F59E0B"/>
+                <path d="M172 78H218V96C218 108.703 207.703 119 195 119C182.297 119 172 108.703 172 96V78Z" fill="#FACC15"/>
+                <path d="M172 84H162C158.686 84 156 86.6863 156 90V94C156 99.5228 160.477 104 166 104H172" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+                <path d="M218 84H228C231.314 84 234 86.6863 234 90V94C234 99.5228 229.523 104 224 104H218" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+                <rect x="189" y="119" width="12" height="18" fill="#D97706"/>
+                <rect x="177" y="136" width="36" height="12" rx="4" fill="#1E3A8A"/>
+                <!-- Bintang di Piala -->
+                <path d="M195 86L197.6 91.3L203.4 92.1L199.2 96.2L200.2 102L195 99.3L189.8 102L190.8 96.2L186.6 92.1L192.4 91.3L195 86Z" fill="#FFFBEB"/>
+                <!-- Pensil Ceria -->
+                <g transform="rotate(-22 125 65)">
+                  <rect x="115" y="25" width="18" height="65" rx="3" fill="#3B82F6"/>
+                  <rect x="115" y="25" width="18" height="12" rx="2" fill="#F43F5E"/>
+                  <polygon points="115,90 133,90 124,108" fill="#FDE68A"/>
+                  <polygon points="121,102 127,102 124,108" fill="#1E293B"/>
+                </g>
+                <!-- Bintang-bintang Kecil -->
+                <circle cx="48" cy="48" r="5" fill="#FACC15"/>
+                <circle cx="238" cy="42" r="6" fill="#38BDF8"/>
+                <circle cx="88" cy="30" r="4" fill="#4ADE80"/>
+              </svg>
             </div>
-            <div class="stat-pill xp-pill">
-                <span class="icon">⚡</span>
-                <span id="xp-top">0 XP</span>
+
+            <h1 class="main-title">UJIAN ONLINE</h1>
+            <p class="sub-title">Selamat Datang, Pejuang Prestasi! 🌟</p>
+
+            <div class="subject-pill">
+              <span class="subject-label">Mata Pelajaran:</span>
+              <strong>Bahasa Indonesia — Kelas IV (Fase B)</strong>
             </div>
-            <div class="stat-pill level-pill">
-                <span class="icon">⭐</span>
-                <span id="level-top">Lvl 1</span>
+
+            <div class="meta-cards">
+              <div class="meta-item">
+                <div class="meta-icon blue">📝</div>
+                <div>
+                  <span class="meta-value">20 SOAL</span>
+                  <span class="meta-desc">Beragam Tipe Soal</span>
+                </div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-icon yellow">⏱️</div>
+                <div>
+                  <span class="meta-value">30 MENIT</span>
+                  <span class="meta-desc">Waktu Pengerjaan</span>
+                </div>
+              </div>
             </div>
+
+            <div class="rules-box">
+              <h3>📌 Petunjuk Singkat Ujian:</h3>
+              <ul>
+                <li>Isi <strong>Nama Lengkap</strong> dan <strong>Kelas</strong> sebelum memulai.</li>
+                <li>Terdapat 5 jenis soal: Pilihan Ganda, Pilihan Ganda Kompleks (pilih 2), Menjodohkan, Isian Singkat, dan Uraian.</li>
+                <li>Jawaban tersimpan otomatis. Waktu <strong>30 menit</strong> mulai berjalan setelah menekan tombol <strong>MULAI UJIAN</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Form Identitas Peserta -->
+          <div class="landing-form-wrapper">
+            <form id="start-form" class="identity-form" novalidate>
+              <h2>🧑‍🎓 Identitas Peserta Didik</h2>
+              <p class="form-hint">Masukkan datamu dengan benar ya!</p>
+
+              <div class="form-group">
+                <label for="student-name">Nama Lengkap Peserta <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="student-name"
+                  name="studentName"
+                  placeholder="Contoh: Bima Sakti"
+                  autocomplete="name"
+                  required
+                />
+                <small id="name-error" class="error-msg" role="alert"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="student-class">Kelas / Rombel <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="student-class"
+                  name="studentClass"
+                  placeholder="Contoh: IV-A"
+                  value="IV"
+                  required
+                />
+                <small id="class-error" class="error-msg" role="alert"></small>
+              </div>
+
+              <button type="submit" id="btn-start-exam" class="btn btn-primary btn-lg btn-block">
+                <span>MULAI UJIAN</span>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </form>
+          </div>
         </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       HALAMAN 2: HALAMAN PENGERJAAN SOAL
+       ========================================================= -->
+  <section id="exam-screen" class="screen" aria-hidden="true">
+    <!-- Header Ujian Sticky -->
+    <header class="exam-header">
+      <div class="container exam-header-inner">
+        <div class="header-student-info">
+          <div class="header-badge">Bahasa Indonesia • Kelas <span id="display-class">IV</span></div>
+          <div class="header-name">Peserta: <strong id="display-name">-</strong></div>
+        </div>
+
+        <div class="header-progress-box">
+          <div class="progress-text">
+            <span>Soal <strong id="current-q-num">1</strong> dari <strong>20</strong></span>
+            <span>Terjawab: <strong id="header-answered-count">0</strong>/20</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="exam-progress-bar-wrap">
+            <div class="progress-fill" id="exam-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="timer-box" id="timer-box" aria-live="polite">
+          <span class="timer-icon">⏱️</span>
+          <div class="timer-content">
+            <span class="timer-label">SISA WAKTU</span>
+            <span class="timer-value" id="timer-display">00 : 30 : 00</span>
+          </div>
+        </div>
+      </div>
     </header>
 
-    <main id="app-container">
-        <!-- Dashboard View -->
-        <section id="view-dashboard" class="view active">
-            <div class="section-title">
-                <h2>Menu Latihan</h2>
-                <button id="btn-stats" class="btn btn-secondary">Statistik Saya</button>
-            </div>
-            <div class="menu-grid">
-                <!-- generated via JS -->
-            </div>
-        </section>
+    <!-- Banner Peringatan Waktu -->
+    <div id="time-warning-banner" class="time-warning-banner hidden" role="alert"></div>
 
-        <!-- Setup View -->
-        <section id="view-setup" class="view hidden">
-            <button class="btn btn-back" onclick="app.navigate('dashboard')">← Kembali</button>
-            <h2 id="setup-title">Setup Latihan</h2>
-            
-            <div class="setup-card">
-                <div class="setup-group">
-                    <label>Mode Latihan</label>
-                    <div class="radio-group" id="group-mode">
-                        <button class="btn-radio active" data-val="learn">Belajar</button>
-                        <button class="btn-radio" data-val="exam">Ujian</button>
-                    </div>
-                </div>
-
-                <div class="setup-group">
-                    <label>Tingkat Kesulitan</label>
-                    <div class="radio-group" id="group-difficulty">
-                        <button class="btn-radio active" data-val="easy">Easy</button>
-                        <button class="btn-radio" data-val="medium">Medium</button>
-                        <button class="btn-radio" data-val="hard">Hard</button>
-                        <button class="btn-radio" data-val="extreme">Extreme</button>
-                    </div>
-                </div>
-
-                <div class="setup-group">
-                    <label>Waktu Per Soal</label>
-                    <div class="radio-group" id="group-timer">
-                        <button class="btn-radio active" data-val="0">Tanpa Timer</button>
-                        <button class="btn-radio" data-val="3">3 Detik</button>
-                        <button class="btn-radio" data-val="5">5 Detik</button>
-                        <button class="btn-radio" data-val="10">10 Detik</button>
-                        <button class="btn-radio" data-val="30">30 Detik</button>
-                    </div>
-                </div>
-
-                <button class="btn btn-primary btn-block mt-4" id="btn-start-quiz">Mulai Latihan</button>
-            </div>
-        </section>
-
-        <!-- Quiz View -->
-        <section id="view-quiz" class="view hidden">
-            <div class="quiz-header">
-                <div class="progress-container">
-                    <div class="progress-bar" id="quiz-progress"></div>
-                </div>
-                <div class="quiz-stats-bar">
-                    <span id="quiz-question-counter">1/20</span>
-                    <span id="quiz-timer" class="hidden">Waktu: <span id="time-left">0</span>s</span>
-                    <span id="quiz-combo">Combo: 0</span>
-                </div>
+    <!-- Konten Utama Ujian -->
+    <div class="container exam-body">
+      <div class="exam-layout">
+        <!-- Area Kartu Pertanyaan -->
+        <div class="question-area">
+          <article class="question-card" id="question-card">
+            <div class="question-top-bar">
+              <span class="question-number-badge" id="q-badge">Soal No. 1</span>
+              <span class="question-type-badge" id="q-type-badge">Pilihan Ganda</span>
             </div>
 
-            <div class="quiz-card">
-                <div id="quiz-question" class="question-text">8 × 9 = ?</div>
-                
-                <div class="answer-area">
-                    <input type="number" id="quiz-input" placeholder="Jawaban" autocomplete="off" inputmode="numeric">
-                </div>
-                
-                <div id="quiz-feedback" class="feedback-text"></div>
-                
-                <button class="btn btn-primary btn-block mt-2" id="btn-submit-answer">Cek Jawaban (Enter)</button>
-            </div>
-            
-            <div class="quiz-footer mt-4">
-                <button class="btn btn-danger" onclick="app.endQuiz()">Akhiri Latihan</button>
-            </div>
-        </section>
+            <!-- Instruksi Tipe Soal -->
+            <p class="question-instruction" id="q-instruction"></p>
 
-        <!-- Result View -->
-        <section id="view-result" class="view hidden">
-            <h2 class="text-center">Sesi Selesai!</h2>
-            <div class="result-card">
-                <div class="result-score" id="result-score">100%</div>
-                
-                <div class="result-details">
-                    <div class="detail-item">
-                        <span>Benar:</span>
-                        <span id="res-correct" class="text-success">0</span>
-                    </div>
-                    <div class="detail-item">
-                        <span>Salah:</span>
-                        <span id="res-wrong" class="text-danger">0</span>
-                    </div>
-                    <div class="detail-item">
-                        <span>XP Didapat:</span>
-                        <span id="res-xp" class="text-primary">+0 XP</span>
-                    </div>
-                </div>
+            <!-- Teks Bacaan / Puisi / Dialog / Tabel / Ilustrasi -->
+            <div class="question-stimulus" id="q-stimulus"></div>
 
-                <button class="btn btn-primary btn-block mt-4" onclick="app.navigate('dashboard')">Kembali ke Menu</button>
-            </div>
-        </section>
+            <!-- Pertanyaan Inti -->
+            <h2 class="question-text" id="q-text"></h2>
 
-        <!-- Stats View -->
-        <section id="view-stats" class="view hidden">
-            <button class="btn btn-back" onclick="app.navigate('dashboard')">← Kembali</button>
-            <h2>Statistik Saya</h2>
-            
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-label">Total Soal Dijawab</div>
-                    <div class="stat-value" id="stat-total-q">0</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label">Akurasi</div>
-                    <div class="stat-value" id="stat-accuracy">0%</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label">Level Saat Ini</div>
-                    <div class="stat-value text-primary" id="stat-level">Pemula (1)</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label">Total XP</div>
-                    <div class="stat-value text-warning" id="stat-xp">0</div>
-                </div>
-            </div>
-            
-            <h3 class="mt-4">Perkembangan Kategori</h3>
-            <div id="category-stats" class="cat-stats-list">
-                <!-- injected via JS -->
-            </div>
-        </section>
-    </main>
+            <!-- Area Input Jawaban Dinamis (PG / PG Kompleks / Menjodohkan / Isian / Uraian) -->
+            <div class="answer-container" id="answer-container"></div>
 
-    <div class="audio-controls">
-        <button id="btn-mute" class="btn-icon">🔊</button>
+            <!-- Status Tersimpan Otomatis -->
+            <div class="autosave-indicator" id="autosave-indicator">
+              <span class="dot"></span> Jawaban tersimpan otomatis
+            </div>
+          </article>
+
+          <!-- Tombol Navigasi Bawah Kartu -->
+          <div class="question-nav-buttons">
+            <button type="button" id="btn-prev" class="btn btn-secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+              </svg>
+              <span>SEBELUMNYA</span>
+            </button>
+
+            <button type="button" id="btn-next" class="btn btn-primary">
+              <span>SELANJUTNYA</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigasi Nomor Soal & Status -->
+        <aside class="exam-sidebar">
+          <div class="sidebar-card">
+            <h3 class="sidebar-title">🧭 Navigasi Nomor Soal</h3>
+
+            <div class="stats-mini-grid">
+              <div class="stat-mini total">
+                <span class="num">20</span>
+                <span class="lbl">Total Soal</span>
+              </div>
+              <div class="stat-mini answered">
+                <span class="num" id="stat-answered">0</span>
+                <span class="lbl">Dijawab</span>
+              </div>
+              <div class="stat-mini unanswered">
+                <span class="num" id="stat-unanswered">20</span>
+                <span class="lbl">Belum</span>
+              </div>
+            </div>
+
+            <div class="number-grid" id="number-grid" role="navigation" aria-label="Daftar Nomor Soal">
+              <!-- Diisi otomatis oleh JavaScript 1..20 -->
+            </div>
+
+            <div class="legend-list">
+              <div class="legend-item"><span class="legend-box current"></span> Sedang dibuka</div>
+              <div class="legend-item"><span class="legend-box answered"></span> Sudah dijawab</div>
+              <div class="legend-item"><span class="legend-box empty"></span> Belum dijawab</div>
+            </div>
+
+            <button type="button" id="btn-finish-exam" class="btn btn-success btn-block btn-finish">
+              <span>✅ SELESAI UJIAN</span>
+            </button>
+          </div>
+        </aside>
+      </div>
     </div>
+  </section>
 
-    <script src="script.js"></script>
+  <!-- =========================================================
+       MODAL KONFIRMASI SELESAI UJIAN
+       ========================================================= -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-icon">🏁</div>
+      <h2 id="modal-title">Selesaikan Ujian Sekarang?</h2>
+      <p class="modal-desc">Periksa kembali status pengerjaanmu sebelum mengumpulkan jawaban.</p>
+
+      <div class="modal-summary">
+        <div class="modal-stat green">
+          <span>Sudah Dijawab</span>
+          <strong id="modal-answered-count">0 Soal</strong>
+        </div>
+        <div class="modal-stat amber">
+          <span>Belum Dijawab</span>
+          <strong id="modal-unanswered-count">20 Soal</strong>
+        </div>
+      </div>
+
+      <p id="modal-warning-text" class="modal-warning"></p>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-finish" class="btn btn-secondary">
+          KEMBALI MENGERJAKAN
+        </button>
+        <button type="button" id="btn-confirm-finish" class="btn btn-success">
+          SELESAI UJIAN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HALAMAN 3: HALAMAN HASIL UJIAN & KOREKSI
+       ========================================================= -->
+  <section id="result-screen" class="screen" aria-hidden="true">
+    <div class="container result-container">
+      <!-- Banner Pemberitahuan Waktu Habis (jika otomatis selesai karena timeout) -->
+      <div id="timeout-notice" class="timeout-notice hidden" role="alert">
+        ⏰ <strong>Waktu Ujian Telah Habis!</strong> Sistem telah menyimpan dan mengoreksi seluruh jawabanmu secara otomatis.
+      </div>
+
+      <!-- Kartu Ringkasan Nilai -->
+      <div class="result-hero-card">
+        <div class="trophy-badge" aria-hidden="true">🏆</div>
+        <h1 class="result-heading">HASIL UJIAN ONLINE</h1>
+        <p class="result-motivation" id="result-motivation">Hebat! Kamu telah menyelesaikan ujian dengan sungguh-sungguh.</p>
+
+        <div class="score-showcase">
+          <span class="score-label">NILAI AKHIR</span>
+          <div class="score-number-wrap">
+            <span id="final-score" class="score-number">0</span>
+            <span class="score-max">/ 100</span>
+          </div>
+          <span id="score-predicate" class="score-predicate">Sangat Baik</span>
+        </div>
+
+        <!-- Identitas Peserta pada Hasil -->
+        <div class="result-identity-grid">
+          <div class="id-item">
+            <span class="id-lbl">Nama Peserta</span>
+            <strong id="res-name">-</strong>
+          </div>
+          <div class="id-item">
+            <span class="id-lbl">Kelas</span>
+            <strong id="res-class">-</strong>
+          </div>
+          <div class="id-item">
+            <span class="id-lbl">Mata Pelajaran</span>
+            <strong>Bahasa Indonesia</strong>
+          </div>
+          <div class="id-item">
+            <span class="id-lbl">Status Ujian</span>
+            <strong id="res-status" class="status-pill">SELESAI</strong>
+          </div>
+          <div class="id-item">
+            <span class="id-lbl">Waktu Pengerjaan</span>
+            <strong id="res-duration">-</strong>
+          </div>
+        </div>
+
+        <!-- Kartu Statistik 5 Indikator -->
+        <div class="result-stats-grid">
+          <div class="res-stat-card green">
+            <span class="res-stat-icon">✅</span>
+            <span class="res-stat-val" id="res-correct">0</span>
+            <span class="res-stat-lbl">Jawaban Benar</span>
+          </div>
+          <div class="res-stat-card red">
+            <span class="res-stat-icon">❌</span>
+            <span class="res-stat-val" id="res-wrong">0</span>
+            <span class="res-stat-lbl">Jawaban Salah</span>
+          </div>
+          <div class="res-stat-card gray">
+            <span class="res-stat-icon">⚪</span>
+            <span class="res-stat-val" id="res-empty">0</span>
+            <span class="res-stat-lbl">Tidak Dijawab</span>
+          </div>
+          <div class="res-stat-card blue">
+            <span class="res-stat-icon">📚</span>
+            <span class="res-stat-val">20</span>
+            <span class="res-stat-lbl">Jumlah Soal</span>
+          </div>
+          <div class="res-stat-card yellow">
+            <span class="res-stat-icon">⭐</span>
+            <span class="res-stat-val" id="res-score-card">0</span>
+            <span class="res-stat-lbl">Nilai Akhir</span>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Halaman Hasil -->
+        <div class="result-actions no-print">
+          <button type="button" id="btn-print-result" class="btn btn-primary">
+            🖨️ CETAK HASIL UJIAN
+          </button>
+          <button type="button" id="btn-scroll-review" class="btn btn-warning">
+            🔍 LIHAT KOREKSI
+          </button>
+          <button type="button" id="btn-back-home" class="btn btn-secondary">
+            🏠 KEMBALI KE BERANDA
+          </button>
+        </div>
+      </div>
+
+      <!-- Bagian Koreksi & Pembahasan 20 Soal -->
+      <div id="review-section" class="review-section">
+        <div class="review-header">
+          <h2>📋 Koreksi & Pembahasan Lengkap (Nomor 1 – 20)</h2>
+          <p>Pelajari hasil jawabanmu beserta pembahasan setiap nomor di bawah ini.</p>
+        </div>
+
+        <div id="review-list" class="review-list">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
